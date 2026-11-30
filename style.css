@@ -185,7 +185,7 @@ section .title::before {
 .home .home-content .left img {
     position: absolute;
     top: 3%;
-    left: -6%;
+    left: -8%;
     width: 116%;
     height: auto;
     aspect-ratio: 1 / 1;
