@@ -72,8 +72,18 @@ section .title::before {
     transition: all 0.3s ease;
 }
 
-.navbar.sticky {
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: radial-gradient(circle, rgba(47, 47, 47, 1) 0%, rgba(13, 12, 12, 1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.navbar.sticky::before {
+    opacity: 1;
 }
 
 .navbar .max-width {
@@ -101,12 +111,12 @@ section .title::before {
     font-weight: 500;
     margin-left: 20px;
     letter-spacing: 0.08rem;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .navbar .menu li a:hover {
-    color: #ff0266;
-    text-decoration: underline;
+    color: #03DAC6;
+    transform: translateY(-3px) scale(1.1);
 }
 
 .menu-btn {
@@ -122,16 +132,65 @@ section .title::before {
     width: 45%;
 }
 
-.home .home-content .left img {
-    height: 350px;
-    width: 350px;
-    object-fit: cover;
-    border-radius: 50%;
+.home {
+    position: relative;
+    overflow: hidden;
 }
 
-.left img:hover {
-    transition: box-shadow 0.3s ease-in-out;
-    box-shadow: 0 0 10px #4CA1AF, 0 0 20px #4CA1AF;
+.home .max-width {
+    position: relative;
+    z-index: 1;
+}
+
+.home-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.photo {
+    position: relative;
+    width: 350px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.photo::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(#03DAC6, #4CA1AF, transparent 40%, #03DAC6);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.home .home-content .left img {
+    position: absolute;
+    top: 3%;
+    left: -6%;
+    width: 116%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    clip-path: circle(43.1% at 50% 41.4%);
+    transition: transform 0.2s ease-out;
 }
 
 .home .home-content .right {
@@ -157,23 +216,25 @@ section .title::before {
     text-align: justify;
 }
 
-.home .home-content .right a {
+.home .home-content .right>a {
     display: inline-block;
-    background-image: linear-gradient(to right, #2C3E50 0%, #4CA1AF 51%, #2C3E50 100%);
-    color: #fff;
-    font-size: 20px;
-    font-weight: 500;
+    background: linear-gradient(#03DAC6, #03DAC6) no-repeat left center / 0 100%;
+    color: #03DAC6;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.06rem;
     padding: 10px 30px;
     margin-top: 20px;
-    border: 2px solid transparent;
+    border: 2px solid #03DAC6;
     border-radius: 20px;
     transition: all 0.3s ease-in-out;
 }
 
-.home .home-content .right a:hover {
-    color: #FF0266;
-    background: none;
-    border-color: #FF0266;
+.home .home-content .right>a:hover {
+    color: #1E1F26;
+    background-size: 100% 100%;
+    border-color: #03DAC6;
+    box-shadow: 0 6px 16px rgba(3, 218, 198, 0.25);
 }
 
 .about {
@@ -201,10 +262,6 @@ section .title::before {
     border-radius: 6px;
     padding: 50px 25px;
     transition: all 0.3s ease;
-}
-
-.qualifications .serv-content .card:hover {
-    background: radial-gradient(circle, rgba(85, 83, 83, 1) 0%, rgba(40, 39, 39, 1) 100%);
 }
 
 .qualifications .serv-content .card .box {
@@ -309,7 +366,7 @@ section .title::before {
 
 .contact .contact-content .row {
     display: flex;
-    height: 65px;
+    height: 54px;
     align-items: center;
 }
 
@@ -342,7 +399,7 @@ section .title::before {
 .contact .right form .field {
     height: 45px;
     width: 100%;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .contact .right form .textarea {
@@ -359,9 +416,9 @@ section .title::before {
     height: 100%;
     width: 100%;
     border: 1px solid lightgrey;
-    border-radius: 6px;
+    border-radius: 15px;
     outline: none;
-    padding: 0 15px;
+    padding: 0 22px;
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
     transition: all 0.3s ease;
@@ -382,7 +439,7 @@ section .title::before {
 }
 
 .contact .right form .textarea textarea {
-    padding-top: 10px;
+    padding-top: 12px;
     resize: none;
 }
 
@@ -393,14 +450,15 @@ section .title::before {
 
 .right form .button-area button {
     display: inline-block;
-    background-image: linear-gradient(to right, #2C3E50 0%, #4CA1AF 51%, #2C3E50 100%);
-    color: #fff;
+    background: linear-gradient(#03DAC6, #03DAC6) no-repeat left center / 0 100%;
+    color: #03DAC6;
     font-family: 'Poppins', sans-serif;
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.06rem;
     padding: 10px 30px;
     margin-top: 5px;
-    border: 2px solid transparent;
+    border: 2px solid #03DAC6;
     border-radius: 20px;
     outline: none;
     cursor: pointer;
@@ -408,9 +466,10 @@ section .title::before {
 }
 
 .right form .button-area button:hover {
-    color: #FF0266;
-    background: none;
-    border-color: #FF0266;
+    color: #1E1F26;
+    background-size: 100% 100%;
+    border-color: #03DAC6;
+    box-shadow: 0 6px 16px rgba(3, 218, 198, 0.25);
 }
 
 footer {
@@ -427,10 +486,25 @@ footer {
 }
 
 .social-icons a {
-    color: white;
-    line-height: 30px;
-    font-size: 30px;
-    margin: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 6px;
+    color: #03DAC6;
+    border: 2px solid #03DAC6;
+    border-radius: 50%;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.home .social-icons {
+    text-align: left;
+    padding: 20px 0 0;
+}
+
+.home .social-icons a:first-child {
+    margin-left: 0;
 }
 
 .social-icons a svg {
@@ -439,7 +513,9 @@ footer {
 }
 
 .social-icons a:hover {
-    color: crimson;
+    background: #03DAC6;
+    color: #1E1F26;
+    transform: translateY(-4px) scale(1.2);
 }
 
 a:focus-visible,
@@ -461,10 +537,9 @@ a:focus-visible,
         padding: 0 50px;
     }
 
-    .home .home-content .left img {
+    .photo {
         width: 75%;
-        height: auto;
-        aspect-ratio: 1 / 1;
+        margin-top: 20px;
     }
 }
 
@@ -558,4 +633,363 @@ a:focus-visible,
     .contact .right form .name {
         margin-right: 0;
     }
+}
+
+.navbar .menu li a.current {
+    color: #03DAC6;
+}
+
+@media (min-width: 948px) {
+    .navbar .menu li a {
+        position: relative;
+    }
+
+    .navbar .menu li a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 2px;
+        background: #03DAC6;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+
+    .navbar .menu li a.current::after {
+        transform: scaleX(1);
+    }
+}
+
+.home .home-content .right>a:hover,
+.right form .button-area button:hover {
+    transform: translateY(-3px);
+}
+
+.contact .contact-content .row i {
+    transition: transform 0.3s ease;
+}
+
+.contact .contact-content .row:hover i {
+    transform: translateY(-3px);
+}
+
+.tagline .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: #03DAC6;
+    animation: blink 1s steps(1) infinite;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.js .home .home-content .left img {
+    animation: fadeIn 0.9s ease-out backwards;
+}
+
+.js .home .home-content .right .text {
+    background: linear-gradient(110deg, #fff 40%, #03DAC6 50%, #fff 60%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.7s ease-out 0.2s backwards, shine 2s ease-in-out 1.2s 1;
+}
+
+.js .home .home-content .right .tagline {
+    animation: fadeUp 0.7s ease-out 0.35s backwards;
+}
+
+.js .home .home-content .right p {
+    animation: fadeUp 0.7s ease-out 0.5s backwards;
+}
+
+.js .home .home-content .right>a {
+    animation: fadeUp 0.7s ease-out 0.65s backwards;
+}
+
+.js .reveal:not(.in) {
+    opacity: 0;
+}
+
+.js .reveal.in {
+    animation: fadeUp 0.7s ease-out var(--d, 0s) backwards;
+}
+
+.js .reveal.from-left.in {
+    animation-name: slideLeft;
+}
+
+.js .reveal.from-right.in {
+    animation-name: slideRight;
+}
+
+@media (max-width: 980px) {
+    .js .reveal.from-right.in {
+        animation-name: slideLeft;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .reveal:not(.in) {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 500px) {
+    .home .home-content .right .tagline.typing {
+        min-height: 3.2em;
+    }
+}
+
+@keyframes shine {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 0 0 rgba(3, 218, 198, 0.7);
+    }
+
+    to {
+        box-shadow: 0 0 0 14px rgba(3, 218, 198, 0);
+    }
+}
+
+.js section .title.reveal.in {
+    animation-name: dropIn;
+}
+
+.js section .title.reveal::before {
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.7s ease 0.3s;
+}
+
+.js section .title.reveal.in::before {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.navbar .logo a {
+    display: inline-block;
+    transform-origin: left center;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar .logo a:hover {
+    color: #03DAC6;
+    transform: scale(1.06);
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #03DAC6;
+    z-index: 1000;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.stat {
+    background: #222;
+    border-radius: 6px;
+    padding: 28px 15px;
+    transition: transform 0.3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-4px);
+}
+
+.stat .num {
+    display: block;
+    font-size: 40px;
+    font-weight: 600;
+    color: #03DAC6;
+}
+
+.stat p {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.block {
+    transition: transform 0.3s ease;
+}
+
+.block p {
+    transition: color 0.3s ease;
+}
+
+.block:hover {
+    transform: translateX(8px);
+}
+
+.block:hover p {
+    color: #03DAC6;
+}
+
+.js .block.in::after {
+    animation: pulse 1.2s ease-out 0.5s 1;
+}
+
+.contact .right form .field input:focus,
+.contact .right form .textarea textarea:focus {
+    box-shadow: 0 0 0 3px rgba(3, 218, 198, 0.25);
+}
+
+.to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    border-radius: 50%;
+    color: #03DAC6;
+    background: #1E1F26;
+    border: 2px solid #03DAC6;
+    z-index: 998;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.to-top.show {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.to-top.show:hover {
+    background: #03DAC6;
+    color: #1E1F26;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 947px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.js .social-icons a.reveal.in {
+    animation-name: popIn;
 }
