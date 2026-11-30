@@ -20,9 +20,25 @@ section {
 }
 
 .max-width {
-    max-width: 1300px;
-    padding: 0 80px;
+    max-width: 1400px;
+    padding: 0 60px;
     margin: auto;
+}
+
+.home {
+    padding-top: 180px;
+}
+
+@media (max-width: 992px) {
+    .home {
+        padding-top: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    .home {
+        padding-top: 100px;
+    }
 }
 
 .home,
@@ -68,7 +84,7 @@ section .title::before {
     position: fixed;
     width: 100%;
     z-index: 999;
-    padding: 20px 0;
+    padding: 15px 0;
     transition: all 0.3s ease;
 }
 
@@ -199,14 +215,14 @@ section .title::before {
 }
 
 .home .home-content .right .text {
-    font-size: 25px;
+    font-size: 30px;
     font-weight: 600;
     margin-bottom: 10px;
 }
 
 .home .home-content .right .tagline {
     color: #03DAC6;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 500;
     letter-spacing: 0.05rem;
     margin-bottom: 12px;
@@ -220,7 +236,7 @@ section .title::before {
     display: inline-block;
     background: linear-gradient(#03DAC6, #03DAC6) no-repeat left center / 0 100%;
     color: #03DAC6;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 600;
     letter-spacing: 0.06rem;
     padding: 10px 30px;
@@ -244,7 +260,7 @@ section .title::before {
 .about .about-content p {
     text-align: justify;
     line-height: 1.8;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .qualifications {
@@ -420,7 +436,7 @@ section .title::before {
     outline: none;
     padding: 0 22px;
     font-family: 'Poppins', sans-serif;
-    font-size: 16px;
+    font-size: 1px;
     transition: all 0.3s ease;
 }
 
