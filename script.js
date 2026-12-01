@@ -94,20 +94,20 @@ $(document).ready(function () {
             W = home.clientWidth; H = home.clientHeight;
             cv.width = W * r; cv.height = H * r;
             ctx.setTransform(r, 0, 0, r, 0, 0);
-            var count = W < 700 ? 25 : 55;
+            var count = W < 700 ? 70 : 140;
             dots = [];
             for (var i = 0; i < count; i++) {
                 dots.push({
                     x: Math.random() * W, y: Math.random() * H,
-                    vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-                    r: Math.random() * 1.5 + 0.8
+                    vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.5 + 1
                 });
             }
         }
 
         function draw() {
             ctx.clearRect(0, 0, W, H);
-            var link = W < 700 ? 90 : 120;
+            var link = W < 700 ? 110 : 155;
             for (var i = 0; i < dots.length; i++) {
                 var a = dots[i];
                 a.x += a.vx; a.y += a.vy;
