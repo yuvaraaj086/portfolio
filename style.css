@@ -44,14 +44,14 @@ section {
 .home,
 .about,
 .skills,
-.qualifications,
+.education,
 .contact {
     background: #1E1F26;
 }
 
 .home .home-content,
 .about .about-content,
-.qualifications .serv-content,
+.education .serv-content,
 .contact .contact-content {
     display: flex;
     flex-wrap: wrap;
@@ -263,15 +263,15 @@ section .title::before {
     font-size: 18px;
 }
 
-.qualifications {
+.education {
     color: #fff;
 }
 
-.qualifications .serv-content {
+.education .serv-content {
     align-items: stretch;
 }
 
-.qualifications .serv-content .card {
+.education .serv-content .card {
     width: calc(33% - 20px);
     background: #222;
     text-align: center;
@@ -280,26 +280,26 @@ section .title::before {
     transition: all 0.3s ease;
 }
 
-.qualifications .serv-content .card .box {
+.education .serv-content .card .box {
     transition: all 0.3s ease;
 }
 
-.qualifications .serv-content .card:hover .box {
+.education .serv-content .card:hover .box {
     transform: scale(1.05);
 }
 
-.qualifications .serv-content .card .text {
+.education .serv-content .card .text {
     font-size: 25px;
     font-weight: 500;
     margin: 10px 0 7px 0;
 }
 
-.qualifications .serv-content .card .company {
+.education .serv-content .card .company {
     font-size: 15px;
     margin-bottom: 4px;
 }
 
-.qualifications .serv-content .card .date {
+.education .serv-content .card .date {
     color: #03DAC6;
     font-size: 14px;
     margin-bottom: 14px;
@@ -365,13 +365,23 @@ section .title::before {
     color: white;
 }
 
-.contact .contact-content .column {
-    width: calc(50% - 30px);
+.contact .contact-content {
+    align-items: flex-start;
+    justify-content: center;
+    column-gap: 80px;
+}
+
+.contact .contact-content .left {
+    width: auto;
+}
+
+.contact .contact-content .right {
+    width: 55%;
 }
 
 .contact .contact-content .text {
     color: white;
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 600;
     margin-bottom: 10px;
 }
@@ -382,15 +392,15 @@ section .title::before {
 
 .contact .contact-content .row {
     display: flex;
-    height: 54px;
+    height: 70px;
     align-items: center;
 }
 
 .contact .contact-content .row i {
     display: inline-block;
-    width: 32px;
-    min-width: 32px;
-    font-size: 25px;
+    width: 36px;
+    min-width: 36px;
+    font-size: 28px;
     color: white;
     text-align: center;
 }
@@ -400,11 +410,13 @@ section .title::before {
 }
 
 .contact .contact-content .info .head {
+    font-size: 18px;
     font-weight: 500;
     color: white;
 }
 
 .contact .contact-content .info .sub-title {
+    font-size: 18px;
     color: #03DAC6;
 }
 
@@ -448,7 +460,7 @@ section .title::before {
 .contact .right form .field input::placeholder,
 .contact .right form .textarea textarea::placeholder {
     font-family: 'Poppins', sans-serif;
-    font-size: 17px;
+    font-size: 18px;
     letter-spacing: 0.03rem;
     color: #6b6b6b;
     opacity: 1;
@@ -462,6 +474,8 @@ section .title::before {
 .contact .right form .button-area {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .right form .button-area button {
@@ -620,7 +634,7 @@ a:focus-visible,
         max-width: 930px;
     }
 
-    .qualifications .serv-content .card {
+    .education .serv-content .card {
         width: calc(50% - 10px);
         margin-bottom: 20px;
     }
@@ -636,7 +650,7 @@ a:focus-visible,
         padding: 0 23px;
     }
 
-    .qualifications .serv-content .card {
+    .education .serv-content .card {
         width: 100%;
     }
 }
