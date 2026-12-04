@@ -436,7 +436,7 @@ section .title::before {
     outline: none;
     padding: 0 22px;
     font-family: 'Poppins', sans-serif;
-    font-size: 1px;
+    font-size: 18px;
     transition: all 0.3s ease;
 }
 
